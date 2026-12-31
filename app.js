@@ -183,7 +183,9 @@ async function startGoogleLogin() {
   showAuthError("");
   els.btnGoogleLogin.disabled = true;
   try {
-    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const cleanPath = window.location.pathname.replace(/index\.html$/i, "");
+    const normalizedPath = cleanPath.endsWith("/") ? cleanPath : `${cleanPath}/`;
+    const redirectTo = `${window.location.origin}${normalizedPath}`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -683,7 +685,10 @@ function exportCurrentRowsCsv() {
   const cols = state.columns;
   const escapeCsv = (val) => {
     if (val === null || val === undefined) return "";
-    const s = typeof val === "object" ? JSON.stringify(val) : String(val);
+    let s = typeof val === "object" ? JSON.stringify(val) : String(val);
+    if (/^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s)) {
+      s = `'${s}`;
+    }
     if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
     return s;
   };
