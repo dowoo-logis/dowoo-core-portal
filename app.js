@@ -58,7 +58,6 @@ const DEFAULT_ORDER_HINTS = {
   "inbound.kakao_room_events": { col: "sent_at", asc: false },
   "inbound.ftp_shipments": { col: "request_date", asc: false },
   "tx.orders": { col: "loading_date", asc: false },
-  "tx.finance_granter_ledger": { col: "tx_date", asc: false },
   "ops.daily_inbound_mcp_reports": { col: "report_date", asc: false },
   "ops.opinet_fuel_prices": { col: "price_date", asc: false }
 };
