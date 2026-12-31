@@ -783,9 +783,15 @@ els.btnExportCsv.addEventListener("click", exportCurrentRowsCsv);
 // Check URL hash/query for OAuth error feedback from Supabase Auth callback
 const urlParams = new URLSearchParams(window.location.search);
 const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+const oauthErrorCode = urlParams.get("error_code") || hashParams.get("error_code");
 const oauthErrorDesc = urlParams.get("error_description") || hashParams.get("error_description");
-if (oauthErrorDesc) {
-  showAuthError(`로그인 차단 안내: ${decodeURIComponent(oauthErrorDesc.replace(/\+/g, " "))}`);
+if (oauthErrorCode === "bad_oauth_state") {
+  showAuthError(
+    "이전 Google 로그인 인증 대기 시간이 만료되었거나 오래된 로그인 탭에서 진행되었습니다. 아래 [법인 Google 계정(@dowoo-logis.com)으로 로그인] 버튼을 다시 눌러 바로 로그인해 주세요."
+  );
+  window.history.replaceState({}, document.title, window.location.pathname);
+} else if (oauthErrorDesc) {
+  showAuthError(`로그인 안내: ${decodeURIComponent(oauthErrorDesc.replace(/\+/g, " "))}`);
   window.history.replaceState({}, document.title, window.location.pathname);
 }
 
